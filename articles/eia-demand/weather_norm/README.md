@@ -80,10 +80,14 @@ entities — it is not itself a primary data source.
 
 ## How it was downloaded (pipeline stages)
 
-Not a single download — a 6-stage local pipeline, scripts located directly in this folder
-(`articles/eia-demand/weather_norm/`, moved here from `Research/eia-demand/data/weather_norm/`
-so the pipeline is publicly visible from the article; their `data/` output stays in
-`Research/eia-demand/data/weather_norm/data/`, referenced by absolute path):
+Not a single download — a 6-stage local pipeline. The version in this folder
+(`articles/eia-demand/weather_norm/`) is published for methodology transparency and uses
+relative paths (`Path(__file__).parent / "data"`, no personal machine paths); running it
+fresh from a clone creates its own local `data/` subfolder here. The original run's actual
+output — 107M of parquet files — lives privately in
+`Research/eia-demand/data/weather_norm/data/` and was produced by an identical copy of these
+scripts kept at `Research/eia-demand/scripts/weather_norm/` (gitignored, absolute paths,
+not published):
 
 1. **`01_download_nclimdiv.py`** — downloads NOAA nClimDiv monthly HDD/CDD text files, parses fixed-width records, writes `data/nclimdiv_hdd_monthly.parquet` / `data/nclimdiv_cdd_monthly.parquet`. Hardcoded to keep `start_year=2015` through `end_year=2024`. This is the only true external "download" step in the pipeline.
 2. **`02_build_crosswalk.py`** — builds an entity -> state -> population-weighted climate-division crosswalk, downloading Census county shapefile + population estimates (cached in `data/cache/`) and the NOAA county-to-climdiv text file. Output: `data/entity_climdiv_weights.parquet`.
@@ -101,7 +105,7 @@ so the pipeline is publicly visible from the article; their `data/` output stays
 
 ## Size
 
-- **On disk:** 107M total, 22 files (6 pipeline scripts + 16 data files: 14 in `data/`, 2 cached inputs in `data/cache/`). Scripts live in `articles/eia-demand/weather_norm/` and are tracked in git; `data/` stays in `Research/eia-demand/data/weather_norm/data/`, which is gitignored (all of `Research/` is excluded from the parent repo).
+- **On disk:** 107M total, 22 files (6 pipeline scripts + 16 data files: 14 in `data/`, 2 cached inputs in `data/cache/`). The published scripts here are tracked in git; the actual `data/` output (and a private runnable copy of the scripts) stays in `Research/`, which is gitignored (all of `Research/` is excluded from the parent repo).
 - **Notes:** `data/cache/` holds the raw Census shapefile (`cb_2021_us_county_500k.zip`, 11.8M) and population CSV (`co-est2023-alldata.csv`, 1.4M) so re-running stage 2 doesn't re-download them.
 
 ## Quality assessment
@@ -116,4 +120,4 @@ so the pipeline is publicly visible from the article; their `data/` output stays
 
 - 2026-05-21: initial pipeline run (all 6 stages).
 - 2026-07-26: scripts reorganized from `LDD/weather_norm/` into `Research/eia-demand/data/weather_norm/` via `git mv` (no content change to scripts; `data/` outputs untouched).
-- 2026-07-28: scripts moved to `articles/eia-demand/weather_norm/` so the article's GitHub link resolves publicly (`Research/` is now entirely gitignored); internal `OUT_DIR`/`GEO_BA`/`BASE_LDD` paths switched from relative to absolute so they still point at the existing pipeline output in `Research/eia-demand/data/weather_norm/data/` (untouched, not re-run).
+- 2026-07-28: scripts moved to `articles/eia-demand/weather_norm/` so the article's GitHub link resolves publicly (`Research/` is now entirely gitignored). A private runnable copy with real absolute paths lives at `Research/eia-demand/scripts/weather_norm/`; the published copy here keeps the original relative paths (`Path(__file__).parent / "data"`) so no personal machine path is exposed on GitHub.

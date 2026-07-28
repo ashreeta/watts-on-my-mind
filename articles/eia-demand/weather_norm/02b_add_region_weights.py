@@ -11,7 +11,7 @@ State-to-region mapping follows EIA 930 planning area definitions.
 import pandas as pd
 from pathlib import Path
 
-OUT_DIR = Path("/Users/ashreeta/Downloads/Articles/Research/eia-demand/data/weather_norm/data")
+OUT_DIR = Path(__file__).parent / "data"
 
 # State FIPS (Census) → EIA region
 # Some states straddle regions; assigned to dominant-load region.

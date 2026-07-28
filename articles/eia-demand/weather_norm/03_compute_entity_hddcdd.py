@@ -15,7 +15,7 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
-OUT_DIR = Path("/Users/ashreeta/Downloads/Articles/Research/eia-demand/data/weather_norm/data")
+OUT_DIR = Path(__file__).parent / "data"
 
 # ── Load inputs ───────────────────────────────────────────────────────────
 print("Loading inputs...")

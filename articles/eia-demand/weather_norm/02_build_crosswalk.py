@@ -17,11 +17,11 @@ import pandas as pd
 import geopandas as gpd
 from pathlib import Path
 
-OUT_DIR = Path("/Users/ashreeta/Downloads/Articles/Research/eia-demand/data/weather_norm/data")
+OUT_DIR = Path(__file__).parent / "data"
 CACHE   = OUT_DIR / "cache"
 CACHE.mkdir(exist_ok=True)
 
-GEO_BA = Path("/Users/ashreeta/Downloads/Articles/Research/eia-demand/data/ba_boundaries_simplified.geojson")
+GEO_BA = Path(__file__).parent.parent / "ba_boundaries_simplified.geojson"
 
 # ── 1. Load BA boundaries ──────────────────────────────────────────────────
 print("Loading BA boundaries...")

@@ -21,8 +21,8 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
-OUT_DIR  = Path("/Users/ashreeta/Downloads/Articles/Research/eia-demand/data/weather_norm/data")
-BASE_LDD = Path("/Users/ashreeta/Downloads/Articles/Research/eia-demand/data/EIA_Cleaned_Hourly_Electricity_Demand_Data/data")
+OUT_DIR  = Path(__file__).parent / "data"
+BASE_LDD = Path(__file__).parent.parent / "EIA_Cleaned_Hourly_Electricity_Demand_Data" / "data"
 
 R1_REGIONS  = BASE_LDD / "release_2020_Oct" / "regions"
 R2_REGIONS  = BASE_LDD / "release_2025_Jan_include_subregions" / "regions"

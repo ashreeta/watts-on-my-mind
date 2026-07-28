@@ -16,7 +16,7 @@ BASE_URL = "https://www.ncei.noaa.gov/pub/data/cirs/climdiv/"
 HDD_FILE = "climdiv-hddcdv-v1.0.0-20260506"
 CDD_FILE = "climdiv-cddcdv-v1.0.0-20260506"
 
-OUT_DIR = Path("/Users/ashreeta/Downloads/Articles/Research/eia-demand/data/weather_norm/data")
+OUT_DIR = Path(__file__).parent / "data"
 OUT_DIR.mkdir(exist_ok=True)
 
 
