@@ -1429,7 +1429,7 @@ Both the approaches to storytelling from data showcased in this article have pro
 
 **Timestamps**: EIA-930 timestamps are stored in UTC. For diurnal analyses, timestamps are converted to local prevailing time per time zone before extracting hour, month, and year.
 
-**Analysis notebook**: The figures in this article were produced using [eia_explore.ipynb](https://github.com/ashreeta/watts-on-my-mind/blob/main/articles/eia-demand/eia_explore.ipynb), available in the same repository. The notebook covers the demand change distribution, BA annual demand profiles, load shape spread metrics, and differential heatmaps. The weather normalization pipeline (scripts 01–05) is in [LDD/weather_norm/](https://github.com/ashreeta/watts-on-my-mind/tree/main/LDD/weather_norm).
+**Analysis notebook**: The figures in this article were produced using [eia_explore.ipynb](https://github.com/ashreeta/watts-on-my-mind/blob/main/articles/eia-demand/eia_explore.ipynb), available in the same repository. The notebook covers the demand change distribution, BA annual demand profiles, load shape spread metrics, and differential heatmaps. The weather normalization pipeline (scripts 01–05) is in [weather_norm/](https://github.com/ashreeta/watts-on-my-mind/tree/main/articles/eia-demand/weather_norm).
 
 
 [^1]:U.S. Energy Information Administration, [EIA Form EIA-930 Hourly Electric Grid Monitor](https://www.eia.gov/electricity/gridmonitor/). Hourly balancing authority demand, net generation, and interchange data reported by electric grid operators.

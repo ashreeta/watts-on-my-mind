@@ -1,21 +1,18 @@
-# Python virtual environment
-LDD/ldc-env/
-
-# Weather normalization data outputs (large parquet files)
-LDD/weather_norm/data/
+# Research workspace (data, notebooks, fig-gen scripts) stays local, not on git.
+# Published output lives under articles/ instead.
+Research/
 
 # Generated output
 _site/
 .quarto/
 
 # Non-website content
-Distribution grid article/
-HP_Article/
 /*.html
 
 # System files
 .DS_Store
 .claude/
+__pycache__/
 
 /.quarto/
 **/*.quarto_ipynb

@@ -27,7 +27,7 @@ import pandas as pd
 import statsmodels.formula.api as smf
 from pathlib import Path
 
-OUT_DIR = Path(__file__).parent / "data"
+OUT_DIR = Path("/Users/ashreeta/Downloads/Articles/Research/eia-demand/data/weather_norm/data")
 warnings.filterwarnings("ignore")
 
 
