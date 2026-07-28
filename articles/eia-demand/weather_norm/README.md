@@ -80,14 +80,7 @@ entities — it is not itself a primary data source.
 
 ## How it was downloaded (pipeline stages)
 
-Not a single download — a 6-stage local pipeline. The version in this folder
-(`articles/eia-demand/weather_norm/`) is published for methodology transparency and uses
-relative paths (`Path(__file__).parent / "data"`, no personal machine paths); running it
-fresh from a clone creates its own local `data/` subfolder here. The original run's actual
-output — 107M of parquet files — lives privately in
-`Research/eia-demand/data/weather_norm/data/` and was produced by an identical copy of these
-scripts kept at `Research/eia-demand/scripts/weather_norm/` (gitignored, absolute paths,
-not published):
+Not a single download — a 6-stage local pipeline, run in order:
 
 1. **`01_download_nclimdiv.py`** — downloads NOAA nClimDiv monthly HDD/CDD text files, parses fixed-width records, writes `data/nclimdiv_hdd_monthly.parquet` / `data/nclimdiv_cdd_monthly.parquet`. Hardcoded to keep `start_year=2015` through `end_year=2024`. This is the only true external "download" step in the pipeline.
 2. **`02_build_crosswalk.py`** — builds an entity -> state -> population-weighted climate-division crosswalk, downloading Census county shapefile + population estimates (cached in `data/cache/`) and the NOAA county-to-climdiv text file. Output: `data/entity_climdiv_weights.parquet`.
@@ -96,7 +89,7 @@ not published):
 5. **`04_aggregate_demand.py`** — loads EIA cleaned hourly demand from `../EIA_Cleaned_Hourly_Electricity_Demand_Data/data/`, splicing `release_2020_Oct` (2015-2020 regions) with `release_2025_Jan_include_subregions` (2020-2025 regions + subregions), aggregates to monthly with a QC rule flagging any month with >3% missing hours as NaN. Output: `data/monthly_demand_{regions,subregions}.parquet`, `data/hourly_demand_{regions,subregions}.parquet`.
 6. **`05_regress_and_normalize.py`** — fits a per-entity log-OLS regression of monthly demand on HDD/CDD (+ squared terms, month fixed effects, year trend), then normalizes actual demand to what it would have been under normal weather. Output: `data/regression_diagnostics.csv`, `data/monthly_normalized_{regions,subregions}.parquet`, `data/hourly_normalized_{regions,subregions}.parquet`.
 
-- **Date downloaded:** 2026-05-21 for the NOAA/Census inputs — file mtimes for `01_download_nclimdiv.py` (11:04) and its output parquets (11:05) and the `data/cache/` Census files (11:10) are all clustered on this date, and the script itself was last edited the same day (consistent with a genuine original run, not a `git mv` artifact — the `git mv` reorg happened later, 2026-07-26, per the parent repo's git status). The demand-aggregation and normalization stages ran later the same day (mtimes 11:10-11:22), reflecting sequential pipeline execution.
+- **Date downloaded:** 2026-05-21 for the NOAA/Census inputs — file mtimes for `01_download_nclimdiv.py` (11:04) and its output parquets (11:05) and the `data/cache/` Census files (11:10) are all clustered on this date, and the script itself was last edited the same day (consistent with a genuine original run). The demand-aggregation and normalization stages ran later the same day (mtimes 11:10-11:22), reflecting sequential pipeline execution.
 - **Date range covered by the data itself:**
   - nClimDiv HDD/CDD inputs: 2015-2024 monthly (per `parse_climdiv` default `start_year`/`end_year` in `01_download_nclimdiv.py`).
   - Aggregated/normalized demand (regions): 2016-01-01 through 2024-12-31, hourly (confirmed by reading `data/hourly_demand_regions.parquet`: min `2016-01-01 00:00:00`, max `2024-12-31 23:00:00`, 0 nulls in 1,025,856 rows).
@@ -105,7 +98,7 @@ not published):
 
 ## Size
 
-- **On disk:** 107M total, 22 files (6 pipeline scripts + 16 data files: 14 in `data/`, 2 cached inputs in `data/cache/`). The published scripts here are tracked in git; the actual `data/` output (and a private runnable copy of the scripts) stays in `Research/`, which is gitignored (all of `Research/` is excluded from the parent repo).
+- **On disk:** 107M total, 22 files (6 pipeline scripts + 16 data files: 14 in `data/`, 2 cached inputs in `data/cache/`). Only the 6 pipeline scripts are included in this repo; the `data/` output is not.
 - **Notes:** `data/cache/` holds the raw Census shapefile (`cb_2021_us_county_500k.zip`, 11.8M) and population CSV (`co-est2023-alldata.csv`, 1.4M) so re-running stage 2 doesn't re-download them.
 
 ## Quality assessment
@@ -115,9 +108,3 @@ not published):
 - **Format stability:** Single-vintage pipeline run; no cross-vintage comparison possible since only one run exists. The nClimDiv fixed-width format and missing-value sentinels (`-9.99`/`-99.90`) are handled explicitly in `01_download_nclimdiv.py`.
 - **Known issues:** This is a multi-source derived pipeline, so downstream quality is a function of every upstream input: EIA cleaned-demand quality caveats apply (see `../EIA_Cleaned_Hourly_Electricity_Demand_Data/README.md`); the region-to-climate-division weighting for the 13 EIA regions is built from a hardcoded state-to-region map (`02b_add_region_weights.py`) rather than an authoritative EIA shapefile, since EIA-930 regions have no dedicated shapefile — a modeling simplification worth noting if used for anything precision-sensitive. Two states straddling regions are assigned to a single "dominant-load" region per a comment in that script, which is a known simplification.
 - **Overall:** Usable with the caveats above; a well-documented, internally consistent pipeline, but its quality is bounded by the upstream EIA cleaned-demand dataset and by the region-weighting simplifications noted.
-
-## Changelog
-
-- 2026-05-21: initial pipeline run (all 6 stages).
-- 2026-07-26: scripts reorganized from `LDD/weather_norm/` into `Research/eia-demand/data/weather_norm/` via `git mv` (no content change to scripts; `data/` outputs untouched).
-- 2026-07-28: scripts moved to `articles/eia-demand/weather_norm/` so the article's GitHub link resolves publicly (`Research/` is now entirely gitignored). A private runnable copy with real absolute paths lives at `Research/eia-demand/scripts/weather_norm/`; the published copy here keeps the original relative paths (`Path(__file__).parent / "data"`) so no personal machine path is exposed on GitHub.
