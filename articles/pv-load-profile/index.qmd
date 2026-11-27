@@ -1,0 +1,392 @@
+---
+title: "Reconstructing California's Gross Demand Curve"
+date: "2026-11-23"
+description: "Scenarios for large-scale plug-in solar adoption in California."
+image: "figs/fig_01_gross-demand-reconstruction.svg"
+categories: ["CAISO", "California", "behind-the-meter", "solar", "load profiles", "plug-in solar", "distributed energy resources"]
+reference-location: document
+language:
+  section-title-footnotes: "References"
+draft: false
+---
+
+
+::: {.callout-note}
+## Key takeaways
+- CAISO's measured Excess Behind-the-Meter Production shows that distributed solar already exports several gigawatts to the grid.
+- Plug-in solar could broaden access to solar but potentially increase exports to the distribution grid.
+- There is an opportunity to encourage mounting orientations that better align with demand profiles. Flat-mounted systems concentrate output around midday, while vertical southwest systems generate less but later in the day.
+:::
+
+The availability of plug-in solar systems and state legislation allowing them are exciting developments because these systems have the potential to reduce household electricity bills while reducing reliance on the utility grid. As of November 2026, 11 states have enacted plug-in ("balcony") solar laws, and more than 20 states aim to reintroduce legislation. The current laws permit small systems of up to 1,200 watts, provide no compensation for exported electricity, and require the systems to disconnect in the event of an outage. Systems of this size are likely to supply only 15%–30% of an apartment's annual electricity consumption. Batteries with built-in outlets, when included as part of a plug-in solar system, would enable these systems to provide backup power during an outage. However, state policy with respect to plug-in battery systems remains fragmented: Maine is the only state that currently allows plug-in batteries; California excludes them; and most other states leave them unaddressed.
+
+Despite the limitations on system size and the inability to provide backup power, plug-in systems could complement broader electrification. This article examines how large-scale deployment of plug-in solar and battery storage could reshape load curves, using the example of California.
+
+## Reconstructing California's gross demand
+
+Here, **gross demand** means estimated customer demand accounting for the effects of behind-the-meter solar and storage. CAISO's data on demand only accounts for the load visible to the system operator.[^caiso-demand] To reconstruct gross demand, I add modeled behind-the-meter solar generation based on PySAM simulations across 13 representative California weather locations. The hourly shape is scaled to installed capacity through 2025 and calibrated against EIA's state-level estimate of small-scale solar generation.[^pysam][^eia-solar] Due to uncertainties around behind-the-meter battery operation and the relatively low battery capacity, I ignore behind-the-meter battery profiles. Figure 1 presents the CEC's modeled behind-the-meter solar and storage profiles from its 2025 IEPR forecast.
+
+<div style="margin-bottom:0.3rem;font-size:0.95rem;font-weight:600;color:#111">Figure 1: Article Reconstruction and CEC 2025 IEPR Demand Components</div>
+
+```{=html}
+<img src="figs/fig_01_gross-demand-reconstruction.svg"
+     alt="Two side-by-side panels comparing the article reconstruction with CEC 2025 IEPR curves for baseline consumption, demand after behind-the-meter solar, and net load after behind-the-meter storage."
+     style="display:block;width:100%;height:auto;">
+```
+
+The left panel compares observed CAISO demand with the article's 2025 summer-average reconstruction after adding modeled behind-the-meter solar. The right panel shows the CEC 2025 IEPR Planning Scenario for the same three utility territories. Storage changes load by less than 0.5 GW at any hour in this summer-average forecast.[^cec-iepr]
+
+## Solar growth is increasing behind-the-meter exports
+
+Across the PG&E, SCE, and SDG&E service territories, cumulative behind-the-meter solar capacity increased by approximately **378%**, from **4.4 GW at the end of 2015 to 21.0 GW in December 2025**.[^lbnl-tts] As more generation exceeds on-site demand, it flows onto the distribution system. CAISO measures these exports as **Excess Behind-the-Meter Production**, or EBTMP, through its OASIS `ENE_EBTMP_PERF_DATA` report.[^ebtmp-oasis]
+
+<div style="margin-bottom:0.3rem;font-size:0.95rem;font-weight:600;color:#111">Figure 2: Adding Measured 2025 Excess Behind-the-Meter Production to the Demand Reconstruction</div>
+
+```{=html}
+<img src="figs/fig_02_demand-pv-ebtmp.svg"
+     alt="Average 2025 summer demand curves showing measured demand, measured demand plus modeled behind-the-meter solar, and a shaded gap representing measured excess behind-the-meter production."
+     style="width:100%;height:auto;">
+```
+
+Figure 2 overlays measured 2025 EBTMP on the reconstruction. The gold gap represents exports, while the distance from measured demand to the lower dashed line represents modeled solar consumed on-site. The summer-average export gap peaks at approximately **6.48 GW at noon**.
+
+Exports increased between 2024 and 2025 at every core daytime hour. From 8 a.m. through 4 p.m., the increase ranged from **1.6% to 6.3%**, and the summer-average peak rose from roughly **6.17 GW to 6.48 GW**. This was slower than PV capacity growth, possibly because household batteries absorbed some generation that would otherwise have been exported. Even so, California's existing rooftop fleet already sends several gigawatts onto the distribution system during summer daylight hours.
+
+## Plug-in solar could broaden access and shift generation
+
+Plug-in solar is a small panel-and-inverter system that connects through a standard outlet, sometimes with a battery between the panel and the home. Unlike a conventional rooftop array, a plug-in panel might sit on a patio, driveway, or backyard rack, or mount vertically to a balcony railing or facade. That flexibility could expand access for renters, condo owners, and multifamily residents who cannot install a conventional rooftop system.
+
+Panel placement and orientation affect generation profiles. Patio and driveway systems may be placed flat, while balcony and facade systems are likely to be vertical. In the model, flat panels resemble the December 2025 rooftop-fleet profile, whereas vertical southwest panels produce less energy but shift more output into the afternoon.[^orientation-pipeline]
+
+## Explore plug-in solar scenarios
+
+Figure 3 is a sensitivity tool for exploring how additional plug-in solar could reshape demand. The controls vary the orientation and capacity of new PV. The existing 21.0 GW solar fleet retains its December 2025 capacity-weighted profile; the selected orientation applies only to additional PV.[^capacity-baseline]
+
+The capacity control shows percentage growth from the December 2025 baseline. The examples below translate those percentages into total and additional PV capacity.
+
+**PV capacity examples**
+
+| Scenario | Total PV capacity | Additional PV |
+|---|---:|---:|
+| December 2025 baseline | 21.0 GW | 0 GW |
+| +100% | 42.1 GW | 21.0 GW |
+| +200% | 63.1 GW | 42.1 GW |
+| +300% | 84.1 GW | 63.1 GW |
+
+The orientation control changes only the profile assigned to additional PV:
+
+**PV-orientation options**
+
+| Widget selection | December 2025 baseline PV | Orientation assigned to additional PV |
+|---|---|---|
+| December 2025 fleet profile | December 2025 capacity-weighted aggregate rooftop profile | December 2025 capacity-weighted aggregate rooftop profile |
+| Flat ground-mount | December 2025 capacity-weighted aggregate rooftop profile | 100% flat ground-mount |
+| Vertical south | December 2025 capacity-weighted aggregate rooftop profile | 100% vertical south-facing |
+| Vertical southwest | December 2025 capacity-weighted aggregate rooftop profile | 100% vertical southwest-facing |
+| Flat + vertical south | December 2025 capacity-weighted aggregate rooftop profile | 50% flat ground-mount and 50% vertical south-facing |
+| Flat + vertical southwest | December 2025 capacity-weighted aggregate rooftop profile | 50% flat ground-mount and 50% vertical southwest-facing |
+| Vertical south + southwest | December 2025 capacity-weighted aggregate rooftop profile | 50% vertical south-facing and 50% vertical southwest-facing |
+| Flat + vertical south + southwest | December 2025 capacity-weighted aggregate rooftop profile | One-third flat, one-third vertical south-facing, and one-third vertical southwest-facing |
+
+<div style="margin-bottom:0.3rem;font-size:0.95rem;font-weight:600;color:#111">Interactive Figure 3: Behind-the-Meter Solar Scenario Explorer</div>
+
+```{=html}
+<div id="w-pv-scenarios">
+<style>
+#w-pv-scenarios {
+  --w-pv-blue: #378ADD;
+  --w-pv-teal: #1D9E75;
+  --w-pv-gray: #6B7280;
+  --w-pv-border: #d9d9d9;
+  --w-pv-muted: var(--color-text-secondary, #666);
+  margin: 0.5rem 0 1.5rem;
+  padding: 18px;
+  border: 1px solid var(--w-pv-border);
+  border-radius: var(--border-radius-lg, 8px);
+  background: #fff;
+}
+#w-pv-scenarios * { box-sizing: border-box; }
+#w-pv-scenarios .w-pv-controls {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 14px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+#w-pv-scenarios .w-pv-control label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--w-pv-muted);
+}
+#w-pv-scenarios select,
+#w-pv-scenarios input[type="range"] { width: 100%; }
+#w-pv-scenarios select {
+  min-height: 38px;
+  padding: 6px 8px;
+  border: 1px solid var(--w-pv-border);
+  border-radius: 6px;
+  background: #fff;
+  color: #1a1a1a;
+}
+#w-pv-scenarios input[type="range"] { accent-color: var(--w-pv-teal); }
+#w-pv-scenarios .w-pv-range-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+#w-pv-scenarios output { color: #1a1a1a; font-weight: 600; }
+#w-pv-scenarios .w-pv-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+#w-pv-scenarios .w-pv-metric {
+  padding: 9px 10px;
+  border-radius: 6px;
+  background: var(--color-background-secondary, #f4f4f5);
+}
+#w-pv-scenarios .w-pv-metric span {
+  display: block;
+  font-size: 0.69rem;
+  color: var(--w-pv-muted);
+}
+#w-pv-scenarios .w-pv-metric strong { font-size: 0.94rem; }
+#w-pv-scenarios .w-pv-chart-wrap {
+  position: relative;
+}
+#w-pv-scenarios svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#w-pv-scenarios .w-pv-tooltip {
+  position: absolute;
+  display: none;
+  min-width: 190px;
+  padding: 8px 10px;
+  border: 1px solid var(--w-pv-border);
+  border-radius: 6px;
+  background: rgba(255,255,255,0.97);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  pointer-events: none;
+}
+#w-pv-scenarios .w-pv-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  justify-content: center;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: var(--w-pv-muted);
+}
+#w-pv-scenarios .w-pv-key::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  margin-right: 5px;
+  border-top: 3px solid var(--w-pv-key-color);
+  vertical-align: middle;
+}
+#w-pv-scenarios .w-pv-key-dotted::before { border-top-style: dotted; }
+#w-pv-scenarios .w-pv-note {
+  margin: 10px 0 0;
+  font-size: 0.72rem;
+  color: var(--w-pv-muted);
+  line-height: 1.5;
+}
+@media (max-width: 760px) {
+  #w-pv-scenarios .w-pv-controls { grid-template-columns: 1fr; }
+  #w-pv-scenarios .w-pv-metrics { grid-template-columns: 1fr 1fr; }
+}
+</style>
+
+<div class="w-pv-controls">
+  <div class="w-pv-control">
+    <label for="w-pv-orientation">Orientation of incremental PV</label>
+    <select id="w-pv-orientation">
+      <option value="today_fleet">December 2025 fleet profile</option>
+      <option value="flat">Flat ground-mount</option>
+      <option value="vertical_south">Vertical south-facing</option>
+      <option value="vertical_southwest">Vertical southwest-facing</option>
+      <option value="flat_south_blend">50% flat + 50% vertical south</option>
+      <option value="flat_west_blend">50% flat + 50% vertical southwest</option>
+      <option value="south_west_blend">50% vertical south + 50% vertical southwest</option>
+      <option value="flat_south_west_blend" selected>Equal thirds: flat + south + southwest</option>
+    </select>
+  </div>
+  <div class="w-pv-control">
+    <div class="w-pv-range-head">
+      <label for="w-pv-growth">PV capacity increase</label>
+      <output id="w-pv-growth-value">+100%</output>
+    </div>
+    <input id="w-pv-growth" type="range" min="0" max="300" step="10" value="100">
+  </div>
+</div>
+
+<div class="w-pv-metrics">
+  <div class="w-pv-metric"><span>Total PV capacity</span><strong id="w-pv-total-pv">42.1 GW</strong></div>
+  <div class="w-pv-metric"><span>Additional PV</span><strong id="w-pv-added-pv">21.0 GW</strong></div>
+</div>
+
+<div class="w-pv-chart-wrap">
+  <svg id="w-pv-chart" viewBox="0 0 960 500" role="img"
+       aria-label="Interactive chart of measured demand and modeled PV production">
+    <g id="w-pv-grid"></g>
+    <g id="w-pv-lines">
+      <polyline id="w-pv-line-measured" fill="none" stroke="#378ADD" stroke-width="3"></polyline>
+      <polyline id="w-pv-line-baseline" fill="none" stroke="#6B7280" stroke-width="2.5" stroke-dasharray="3 5"></polyline>
+      <polyline id="w-pv-line-pv" fill="none" stroke="#1D9E75" stroke-width="3"></polyline>
+    </g>
+    <line id="w-pv-hover-line" x1="0" x2="0" y1="24" y2="420" stroke="#999" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"></line>
+  </svg>
+  <div id="w-pv-tooltip" class="w-pv-tooltip"></div>
+</div>
+
+<div class="w-pv-legend">
+  <span class="w-pv-key" style="--w-pv-key-color:#378ADD">Measured demand, 2025</span>
+  <span class="w-pv-key w-pv-key-dotted" style="--w-pv-key-color:#6B7280">Demand + Dec. 2025 behind-the-meter solar</span>
+  <span class="w-pv-key" style="--w-pv-key-color:#1D9E75">Demand + selected PV scenario</span>
+</div>
+<p class="w-pv-note">The existing 21.0 GW PV fleet retains the December 2025 profile; the selected orientation applies only to incremental PV.</p>
+
+<script>
+(() => {
+  const wPvRoot = document.getElementById("w-pv-scenarios");
+  if (!wPvRoot) return;
+
+  const wPvNet = [26584.2,25136.9,23932.7,23191.3,23043.4,23549.3,24173.6,24578.5,24493.0,23894.7,23366.4,23229.4,23682.4,24825.4,26482.2,28477.4,30279.7,32264.9,33635.1,33647.3,33101.3,32214.6,30283.3,28064.4];
+  const wPvSolar = [0,0,0,0,0,0,435.3,2270.3,5181.2,8171.4,10668.9,12473.3,13411.7,13528.8,12827.2,11437.7,9240.8,6305.8,3046.3,637.4,0.3,0,0,0];
+  const wPvRatios = {
+    today_fleet:[0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0],
+    flat:[0,0,0,0,0,0,1.169921,1.252881,1.134006,1.058824,1.028503,1.013493,1.003677,0.996504,0.991502,0.989313,0.993871,1.018644,1.038476,0.885304,0.103463,0,0,0],
+    vertical_south:[0,0,0,0,0,0,0.441127,0.326623,0.248339,0.257997,0.322604,0.372211,0.393036,0.389774,0.362531,0.306533,0.237574,0.209965,0.258784,0.327235,0,0,0,0],
+    vertical_southwest:[0,0,0,0,0,0,0.441127,0.326623,0.238161,0.198642,0.173287,0.155911,0.212949,0.397202,0.581818,0.757179,0.954985,1.252625,1.872289,2.825656,3.041972,0,0,0],
+    flat_south_blend:[0,0,0,0,0,0,0.805524,0.789752,0.691172,0.658411,0.675554,0.692852,0.698356,0.693139,0.677016,0.647923,0.615723,0.614304,0.64863,0.60627,0.051732,0,0,0],
+    flat_west_blend:[0,0,0,0,0,0,0.805524,0.789752,0.686083,0.628733,0.600895,0.584702,0.608313,0.696853,0.78666,0.873246,0.974428,1.135635,1.455382,1.85548,1.572718,0,0,0],
+    south_west_blend:[0,0,0,0,0,0,0.441127,0.326623,0.24325,0.228319,0.247946,0.264061,0.302992,0.393488,0.472174,0.531856,0.59628,0.731295,1.065536,1.576445,1.520986,0,0,0],
+    flat_south_west_blend:[0,0,0,0,0,0,0.684058,0.635376,0.540168,0.505154,0.508131,0.513872,0.536554,0.594493,0.645284,0.684342,0.72881,0.827078,1.056516,1.346065,1.048479,0,0,0]
+  };
+
+  const wPvBasePvGw = 21.0356;
+  const wPvSvg = wPvRoot.querySelector("#w-pv-chart");
+  const wPvGrid = wPvRoot.querySelector("#w-pv-grid");
+  const wPvTooltip = wPvRoot.querySelector("#w-pv-tooltip");
+  const wPvHoverLine = wPvRoot.querySelector("#w-pv-hover-line");
+  const wPvOrientation = wPvRoot.querySelector("#w-pv-orientation");
+  const wPvGrowth = wPvRoot.querySelector("#w-pv-growth");
+  const wPvPlot = {left:72, right:936, top:24, bottom:420, min:15000, max:80000};
+  let wPvSeries = {};
+
+  const wPvX = hour => wPvPlot.left + (hour / 23) * (wPvPlot.right - wPvPlot.left);
+  const wPvY = value => wPvPlot.bottom - ((value - wPvPlot.min) / (wPvPlot.max - wPvPlot.min)) * (wPvPlot.bottom - wPvPlot.top);
+  const wPvFormat = value => Math.round(value).toLocaleString("en-US");
+  const wPvSvgNode = (name, attributes, text) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+    Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+
+  function wPvDrawAxes() {
+    for (let value = 20000; value <= 80000; value += 10000) {
+      const y = wPvY(value);
+      wPvGrid.appendChild(wPvSvgNode("line", {x1:wPvPlot.left, x2:wPvPlot.right, y1:y, y2:y, stroke:"#e8e8e8"}));
+      wPvGrid.appendChild(wPvSvgNode("text", {x:wPvPlot.left - 10, y:y + 4, "text-anchor":"end", fill:"#666", "font-size":"12"}, `${value / 1000}k`));
+    }
+    for (let hour = 0; hour <= 21; hour += 3) {
+      const x = wPvX(hour);
+      wPvGrid.appendChild(wPvSvgNode("line", {x1:x, x2:x, y1:wPvPlot.top, y2:wPvPlot.bottom, stroke:"#f1f1f1"}));
+      wPvGrid.appendChild(wPvSvgNode("text", {x:x, y:wPvPlot.bottom + 22, "text-anchor":"middle", fill:"#666", "font-size":"12"}, hour));
+    }
+    wPvGrid.appendChild(wPvSvgNode("line", {x1:wPvPlot.left, x2:wPvPlot.right, y1:wPvPlot.bottom, y2:wPvPlot.bottom, stroke:"#999"}));
+    wPvGrid.appendChild(wPvSvgNode("text", {x:(wPvPlot.left + wPvPlot.right) / 2, y:474, "text-anchor":"middle", fill:"#333", "font-size":"14"}, "Hour of day"));
+    const yLabel = wPvSvgNode("text", {x:18, y:(wPvPlot.top + wPvPlot.bottom) / 2, "text-anchor":"middle", fill:"#333", "font-size":"14", transform:`rotate(-90 18 ${(wPvPlot.top + wPvPlot.bottom) / 2})`}, "Demand and modeled production (MW)");
+    wPvGrid.appendChild(yLabel);
+  }
+
+  function wPvPoints(values) {
+    return values.map((value, hour) => `${wPvX(hour)},${wPvY(value)}`).join(" ");
+  }
+
+  function wPvRender() {
+    const pvPct = Number(wPvGrowth.value);
+    const ratio = wPvRatios[wPvOrientation.value];
+    const baseline = wPvNet.map((value, hour) => value + wPvSolar[hour]);
+    const pvScenario = wPvNet.map((value, hour) => value + wPvSolar[hour] + (pvPct / 100) * wPvSolar[hour] * ratio[hour]);
+    wPvSeries = {measured:wPvNet, baseline, pv:pvScenario};
+
+    wPvRoot.querySelector("#w-pv-line-measured").setAttribute("points", wPvPoints(wPvNet));
+    wPvRoot.querySelector("#w-pv-line-baseline").setAttribute("points", wPvPoints(baseline));
+    wPvRoot.querySelector("#w-pv-line-pv").setAttribute("points", wPvPoints(pvScenario));
+
+    wPvRoot.querySelector("#w-pv-growth-value").value = `+${pvPct}%`;
+    wPvRoot.querySelector("#w-pv-total-pv").textContent = `${(wPvBasePvGw * (1 + pvPct / 100)).toFixed(1)} GW`;
+    wPvRoot.querySelector("#w-pv-added-pv").textContent = `${(wPvBasePvGw * pvPct / 100).toFixed(1)} GW`;
+  }
+
+  [wPvOrientation, wPvGrowth].forEach(control => control.addEventListener("input", wPvRender));
+  wPvSvg.addEventListener("mousemove", event => {
+    const point = wPvSvg.createSVGPoint();
+    point.x = event.clientX;
+    point.y = event.clientY;
+    const local = point.matrixTransform(wPvSvg.getScreenCTM().inverse());
+    if (local.x < wPvPlot.left || local.x > wPvPlot.right || local.y < wPvPlot.top || local.y > wPvPlot.bottom) {
+      wPvTooltip.style.display = "none";
+      wPvHoverLine.setAttribute("visibility", "hidden");
+      return;
+    }
+    const hour = Math.max(0, Math.min(23, Math.round((local.x - wPvPlot.left) / (wPvPlot.right - wPvPlot.left) * 23)));
+    wPvHoverLine.setAttribute("x1", wPvX(hour));
+    wPvHoverLine.setAttribute("x2", wPvX(hour));
+    wPvHoverLine.setAttribute("visibility", "visible");
+    wPvTooltip.innerHTML = `<strong>${hour}:00</strong><br>Measured demand: ${wPvFormat(wPvSeries.measured[hour])} MW<br>Demand + baseline PV: ${wPvFormat(wPvSeries.baseline[hour])} MW<br>Selected PV scenario: ${wPvFormat(wPvSeries.pv[hour])} MW`;
+    const wrapRect = wPvSvg.parentElement.getBoundingClientRect();
+    wPvTooltip.style.left = `${Math.min(event.clientX - wrapRect.left + 12, wrapRect.width - 210)}px`;
+    wPvTooltip.style.top = `${Math.max(event.clientY - wrapRect.top - 105, 8)}px`;
+    wPvTooltip.style.display = "block";
+  });
+  wPvSvg.addEventListener("mouseleave", () => {
+    wPvTooltip.style.display = "none";
+    wPvHoverLine.setAttribute("visibility", "hidden");
+  });
+
+  wPvDrawAxes();
+  wPvRender();
+})();
+</script>
+</div>
+```
+
+The green curve shows demand with the selected solar scenario. Flat systems concentrate additional production around midday. Vertical south-facing systems produce less overall, while vertical southwest systems produce less at noon but extend production further into the afternoon and early evening. The output of vertical southwest systems aligns more closely with high-demand hours and is likely to continue to do so with the electrification of heating and cooling systems.
+
+While the explorer is a sensitivity analysis, it builds on two real-world observations: behind-the-meter solar already removes substantial daytime demand from CAISO's view, and measured EBTMP exports are growing. Growth in plug-in solar is likely to increase exports to the distribution grid and further reduce the utility and value of behind-the-meter generation. Encouraging alternative mounting orientations, such as southwest-facing vertical installations, could help increase the value of this generation.
+
+## Data and methods
+
+**Study period:** Figures use June-through-August hourly averages. The demand and scenario baseline is 2025.
+
+**Measured demand:** CAISO Today's Outlook "Current demand," aggregated by hour. This series already reflects the effect of behind-the-meter resources.
+
+**Behind-the-meter solar:** PySAM generation from 13 representative weather locations, weighted across PG&E, SCE, and SDG&E service areas. The model uses installed capacity from LBNL's *Tracking the Sun* through 2024, extends the series with CaliforniaDGStats additions for 2025, and calibrates generation to EIA's monthly small-scale solar estimate.
+
+**CEC comparison:** CEC 2025 IEPR Planning Scenario hourly `BASELINE_CONSUMPTION` for PG&E, SCE, and SDG&E. Fixed-PST hour-ending values are converted to Pacific local-clock hour-start values before June-through-August averaging.
+
+**EBTMP:** CAISO OASIS `ENE_EBTMP_PERF_DATA`, available from June 2023. Figure 2 contains measured values only.
+
+**Mounting scenarios:** Flat systems use a 0-degree tilt and an open-rack thermal model. Vertical cases use a 90-degree tilt with south and southwest azimuths. Geography, weather years, system losses, and other PySAM settings are held constant.
+
+**Adoption scenarios:** Capacity increases are sensitivities relative to 2025, not forecasts. They do not model permitting, customer economics, distribution constraints, curtailment, or behavioral response.
+
+[^caiso-demand]: California ISO, [Today's Outlook](https://www.caiso.com/todays-outlook), "Current demand" data.
+[^pysam]: National Renewable Energy Laboratory, [PySAM documentation](https://nrel-pysam.readthedocs.io/), used for the hourly PV simulation.
+[^lbnl-tts]: Lawrence Berkeley National Laboratory, [*Tracking the Sun*](https://emp.lbl.gov/tracking-the-sun), 2025 public data file. Installed PV capacity is aggregated for PG&E, SCE, and SDG&E service territories through 2024; 2025 monthly additions come from [CaliforniaDGStats](https://www.californiadgstats.ca.gov/).
+[^eia-solar]: U.S. Energy Information Administration, [EIA-861M monthly electric power industry data](https://www.eia.gov/electricity/data/eia861m/), small-scale solar capacity and generation estimates.
+[^cec-iepr]: California Energy Commission, [2025 IEPR Demand Files](https://www.energy.ca.gov/data-reports/reports/integrated-energy-policy-report-iepr/2025-integrated-energy-policy-report-0), Planning Scenario hourly workbooks for PG&E, SCE, and SDG&E, published January 5, 2026. The comparison uses `BASELINE_CONSUMPTION`.
+[^ebtmp-oasis]: California ISO OASIS, `ENE_EBTMP_PERF_DATA` report; methodology and settlement context from CAISO, [*Excess Behind-the-Meter Production Training*](https://www.caiso.com/documents/presentation-excess-behind-meter-production-training.pdf).
+[^orientation-pipeline]: Author calculation using the article's PySAM pipeline. All mounting cases use the same 13 weather locations, location weights, weather years, DC/AC ratio, losses, and module assumptions; only tilt, azimuth, and array type change.
+[^capacity-baseline]: December 2025 cumulative CAISO-area behind-the-meter solar capacity baseline: 21.0 GW across PG&E, SCE, and SDG&E. The series uses LBNL [*Tracking the Sun*](https://emp.lbl.gov/tracking-the-sun) project records through December 2024 and adds monthly installations reported by [CaliforniaDGStats](https://www.californiadgstats.ca.gov/) from January through December 2025.
