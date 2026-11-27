@@ -2,6 +2,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/articles/pv-load-profile/index.html",
       "/articles/curtailment/index.html",
       "/articles/caiso-ercot-storage/index.html",
       "/articles/eia-demand/index.html",
